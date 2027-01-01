@@ -438,22 +438,7 @@ vec4 fx(vec2 p, float t){
   c += vec3(.35,.9,1.)*exp(-abs(p.x)*(7.+14.*t))*(.35+fbm(vec2(p.x*7., p.y*1.6-t*9.)))*(1.-span(t,.1,.75))*1.2;
   c += flash(p, t, 10., cy)*1.4+sparks(p, t, 15., 10., 0., 0., .022, cy, vec3(.75,.7,1.))*1.3;
   return vec4(c, .45*fade);
-}`},{id:`bakuen`,name:`爆炎`,stars:2,note:`大爆発の火の玉がふくれ上がる`,sec:1.7,loop:1.2,shake:13,hits:[0],glsl:mn},{id:`hari`,name:`玻璃`,stars:2,note:`空間にひびが入り、粉々に砕ける`,sec:1.6,loop:1.15,shake:11,hits:[0,.42],glsl:`
-vec3 cell(vec2 x){ vec2 n = floor(x), f = fract(x), mr, mg; float md = 8.;
-  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++){ vec2 g = vec2(float(i),float(j)), r = g+vec2(h2(n+g+3.), h2(n+g+41.))-f; float d = dot(r,r); if (d < md){ md = d; mr = r; mg = g; } }
-  float e = 8.; for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++){ vec2 g = mg+vec2(float(i),float(j)), r = g+vec2(h2(n+g+3.), h2(n+g+41.))-f; if (dot(mr-r,mr-r) > 1e-5) e = min(e, dot(.5*(mr+r), normalize(r-mr))); }
-  return vec3(e, n+mg); }
-vec4 fx(vec2 p, float t){
-  float B = .42, b = max(0., t-B), k = out3(span(b, 0., 1.05)), r = length(p), front = 2.2*out3(span(t, 0., .3)), fade = 1.-span(t, .95, 1.6);
-  vec2 q = p/(1.+1.15*k)+vec2(0, b*b*.3); vec3 v = cell(q*2.7); float id = h2(v.yz+7.), rr = length(q), in1 = smoothstep(front, front-.25, rr);
-  float gap = k*.2*(.5+id), line = exp(-pow(max(v.x-gap,0.)/.02,2.))*step(gap-.004, v.x)+.3*exp(-max(v.x-gap,0.)*16.)*step(gap, v.x);
-  float glint = pow(.5+.5*sin(id*40.+t*mix(5.,13.,id)+dot(q,vec2(3.,2.))), 9.), body = step(gap, v.x)*in1;
-  vec3 tint = .6+.4*cos(6.283*(id+vec3(.55,.66,.75)));
-  vec3 c = (mix(vec3(.55,.85,1.), vec3(1), .4)*(line*1.5+.35*exp(-max(v.x-gap,0.)*9.)*step(gap,v.x))+tint*glint*1.5+vec3(.1,.35,.65)*(.07+.5*pow(max(0.,1.-abs(dot(q,normalize(vec2(1.,.6)))-2.2+t*3.4)),3.)))*body*fade;
-  c += flash(p, t, 14., vec3(.6,.9,1.))+flash(p, t-B, 9., vec3(.7,.92,1.))*1.7+shock(r, t-B, .6, 3.2, .03, vec3(.6,.9,1.));
-  c += sparks(p, t-B, 51., 11., 1.3, .1, .018, vec3(.65,.92,1.), vec3(1.,.95,1.))*1.5;
-  return vec4(c, .5*fade);
-}`},{id:`fushichou`,name:`不死鳥`,stars:3,note:`炎の鳥が翼を広げて舞い上がる`,sec:2.1,loop:1.6,shake:14,hits:[0,.5],glsl:hn},{id:`kokuten`,name:`黒点`,stars:3,note:`ブラックホールが飲み込み、はじける`,sec:2.3,loop:1.9,shake:15,hits:[0,1.3],glsl:`
+}`},{id:`bakuen`,name:`爆炎`,stars:2,note:`大爆発の火の玉がふくれ上がる`,sec:1.7,loop:1.2,shake:13,hits:[0],glsl:mn},{id:`fushichou`,name:`不死鳥`,stars:2,note:`炎の鳥が翼を広げて舞い上がる`,sec:2.1,loop:1.6,shake:14,hits:[0,.5],glsl:hn},{id:`kokuten`,name:`黒点`,stars:3,note:`ブラックホールが飲み込み、はじける`,sec:2.3,loop:1.9,shake:15,hits:[0,1.3],glsl:`
 vec4 fx(vec2 p, float t){
   float B = 1.3, k = out3(span(t, 0., .5))*(1.-pow(span(t, 1.05, B), 2.)), b = t-B, fade = 1.-span(t, 1.75, 2.3), r = length(p); vec3 c = vec3(0); float hole = 0.;
   if (b < 0.){
